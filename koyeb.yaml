@@ -1,0 +1,16 @@
+services:
+  - name: linux-free-fire-bot
+    instance-type: free
+    env:
+      - key: PYTHON_VERSION
+        value: "3.9"
+    ports:
+      - port: 80
+        target_port: 5000
+    routes:
+      - path: /
+        port: 80
+    health_checks:
+      - protocol: http
+        path: /health
+        port: 80
